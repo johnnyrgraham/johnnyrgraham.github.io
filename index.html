@@ -1,793 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Johnny Graham — Data & Code</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    /* ─── TOKENS ─── */
-    :root {
-      --ink:      #0f0e0d;
-      --paper:    #f7f4ef;
-      --mid:      #6b6560;
-      --rule:     #d9d4cc;
-      --orange:   #e85d04;
-      --orange-lt:#fff0e6;
-      --teal:     #00b4a0;
-      --teal-lt:  #e6faf8;
-      --card-bg:  #ffffff;
-      --radius:   12px;
-      --font-display: 'Syne', sans-serif;
-      --font-body:    'Inter', sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johnny Graham</title>
+<style>
+  body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 20px 80px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: #ffffff;
+  }
 
-    /* ─── RESET ─── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+  a { color: #1a4fba; }
 
-    /* ─── NAV ─── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--paper);
-      border-bottom: 1px solid var(--rule);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(1.5rem, 5vw, 4rem);
-      height: 56px;
-    }
-    .nav-logo {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: -0.03em;
-    }
-    .nav-logo span { color: var(--orange); }
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--mid);
-    }
-    .nav-links a:hover { color: var(--ink); }
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 10px;
+  }
 
-    /* ─── HERO ─── */
-    .hero {
-      min-height: 92vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 4rem;
-      padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
-      border-bottom: 1px solid var(--rule);
-    }
-    .hero-text {}
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--orange);
-      margin-bottom: 1.25rem;
-    }
-    .hero-title {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(2.8rem, 6vw, 5rem);
-      line-height: 1.0;
-      letter-spacing: -0.04em;
-      margin-bottom: 1.5rem;
-    }
-    .hero-title .accent { color: var(--orange); }
-    .hero-desc {
-      font-size: 1.1rem;
-      color: var(--mid);
-      max-width: 480px;
-      margin-bottom: 2.5rem;
-      line-height: 1.7;
-    }
-    .hero-ctas {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--orange);
-      color: #fff;
-      padding: 0.8rem 1.8rem;
-      border-radius: 100px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: opacity 0.15s;
-    }
-    .btn-primary:hover { opacity: 0.88; }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      border: 1.5px solid var(--rule);
-      padding: 0.8rem 1.8rem;
-      border-radius: 100px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--ink);
-      transition: border-color 0.15s;
-    }
-    .btn-secondary:hover { border-color: var(--ink); }
+  h2 {
+    font-size: 1.3rem;
+    margin: 48px 0 20px;
+  }
 
-    /* ─── HERO VISUAL — app mockup ticker ─── */
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-    .phone-frame {
-      width: 260px;
-      background: #1a1a1a;
-      border-radius: 36px;
-      padding: 10px;
-      box-shadow: 0 32px 80px rgba(232,93,4,0.25), 0 8px 24px rgba(0,0,0,0.18);
-      position: relative;
-      z-index: 2;
-    }
-    .phone-screen {
-      background: #e85d04;
-      border-radius: 28px;
-      overflow: hidden;
-      aspect-ratio: 9/18;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem 1rem;
-      gap: 0.75rem;
-    }
-    .phone-stat-row {
-      display: flex;
-      gap: 0.5rem;
-      width: 100%;
-    }
-    .phone-stat {
-      flex: 1;
-      background: rgba(255,255,255,0.2);
-      border-radius: 10px;
-      padding: 0.5rem 0.25rem;
-      text-align: center;
-      color: #fff;
-    }
-    .phone-stat .label { font-size: 0.5rem; opacity: 0.8; margin-bottom: 2px; }
-    .phone-stat .value { font-size: 1rem; font-weight: 700; }
-    .phone-circle {
-      width: 130px;
-      height: 130px;
-      background: radial-gradient(circle at 40% 35%, #ff9940, #e85d04);
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    }
-    .phone-circle .time { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
-    .phone-circle .tap { font-size: 0.55rem; opacity: 0.85; margin-top: 2px; }
-    .phone-label {
-      color: rgba(255,255,255,0.7);
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .phone-btn {
-      background: rgba(180,40,0,0.7);
-      color: #fff;
-      border-radius: 100px;
-      padding: 0.5rem 1.5rem;
-      font-size: 0.65rem;
-      font-weight: 700;
-      margin-top: 0.5rem;
-    }
-    /* floating pill badges */
-    .badge {
-      position: absolute;
-      background: var(--card-bg);
-      border: 1px solid var(--rule);
-      border-radius: 100px;
-      padding: 0.4rem 1rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      white-space: nowrap;
-    }
-    .badge-1 { top: 10%; right: -20px; }
-    .badge-2 { bottom: 20%; left: -30px; }
-    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
-    .badge-dot-o { background: var(--orange); }
+  h3 {
+    font-size: 1.05rem;
+    margin: 0 0 4px;
+  }
 
-    /* ─── SECTION SHARED ─── */
-    section {
-      padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 5vw, 4rem);
-      border-bottom: 1px solid var(--rule);
-    }
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      margin-bottom: 3rem;
-    }
-    .section-title {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      letter-spacing: -0.03em;
-    }
-    .section-rule {
-      flex: 1;
-      height: 1px;
-      background: var(--rule);
-    }
+  p { margin: 0 0 16px; }
 
-    /* ─── SKILLS ─── */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-    .skill-card {
-      background: var(--card-bg);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.5rem;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .skill-card:hover {
-      border-color: var(--orange);
-      box-shadow: 0 4px 16px rgba(232,93,4,0.08);
-    }
-    .skill-tag {
-      display: inline-block;
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.6rem;
-      border-radius: 100px;
-      margin-bottom: 0.75rem;
-    }
-    .tag-data { background: var(--teal-lt); color: var(--teal); }
-    .tag-code { background: var(--orange-lt); color: var(--orange); }
-    .tag-ai   { background: #f0ebff; color: #7c3aed; }
-    .skill-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 0.25rem;
-    }
-    .skill-desc { font-size: 0.82rem; color: var(--mid); }
+  .tagline {
+    color: #444;
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+  }
 
-    /* ─── PROJECTS ─── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: box-shadow 0.2s, transform 0.2s;
-      display: flex;
-      flex-direction: column;
-    }
-    .project-card:hover {
-      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
-      transform: translateY(-3px);
-    }
-    .project-thumb {
-      background: #e85d04;
-      height: 200px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .project-thumb-teal { background: var(--teal); }
-    .project-thumb-dark { background: var(--ink); }
-    .project-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; gap: 0.75rem; }
-    .project-meta {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .pill {
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 0.2rem 0.6rem;
-      border-radius: 100px;
-      border: 1px solid var(--rule);
-      color: var(--mid);
-    }
-    .project-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-    .project-desc { font-size: 0.875rem; color: var(--mid); line-height: 1.6; }
-    .project-links {
-      margin-top: auto;
-      display: flex;
-      gap: 1rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--rule);
-    }
-    .project-link {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--orange);
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-    .project-link:hover { text-decoration: underline; }
-    /* mini phone mockup inside card */
-    .mini-phone {
-      width: 70px;
-      background: #1a1a1a;
-      border-radius: 14px;
-      padding: 4px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    }
-    .mini-screen {
-      background: #e85d04;
-      border-radius: 11px;
-      aspect-ratio: 9/18;
-    }
-    .thumb-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-    }
+  .links-row {
+    margin-bottom: 8px;
+  }
 
-    /* ─── ABOUT ─── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-    .about-text p { color: var(--mid); margin-bottom: 1rem; line-height: 1.8; }
-    .about-text p strong { color: var(--ink); }
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    .stat-box {
-      background: var(--card-bg);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      text-align: center;
-    }
-    .stat-box .big {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 2.4rem;
-      letter-spacing: -0.04em;
-      color: var(--orange);
-      line-height: 1;
-      margin-bottom: 0.25rem;
-    }
-    .stat-box .caption { font-size: 0.78rem; color: var(--mid); }
+  hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 48px 0;
+  }
 
-    /* ─── CONTACT ─── */
-    .contact-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .contact-inner .section-title { margin-bottom: 1rem; }
-    .contact-desc { color: var(--mid); margin-bottom: 2.5rem; font-size: 1rem; }
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
+  .project {
+    margin-bottom: 32px;
+  }
 
-    /* ─── FOOTER ─── */
-    footer {
-      padding: 2rem clamp(1.5rem, 5vw, 4rem);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: var(--mid);
-    }
+  .project:last-child {
+    margin-bottom: 0;
+  }
 
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 768px) {
-      .hero { grid-template-columns: 1fr; gap: 3rem; }
-      .hero-visual { display: none; }
-      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .nav-links { display: none; }
-    }
+  .project .meta {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
 
-    /* ─── ANIMATIONS ─── */
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(-8px); }
-    }
-    .phone-frame { animation: float 4s ease-in-out infinite; }
+  .project .status {
+    color: #888;
+    font-size: 0.85rem;
+  }
 
-    @media (prefers-reduced-motion: reduce) {
-      .phone-frame { animation: none; }
-      .project-card { transition: none; }
-    }
-  </style>
+  .project p {
+    margin-bottom: 10px;
+  }
+
+  .project .links {
+    font-size: 0.92rem;
+  }
+
+  .skills dt {
+    font-weight: 600;
+    margin-top: 14px;
+  }
+
+  .skills dt:first-child {
+    margin-top: 0;
+  }
+
+  .skills dd {
+    margin: 2px 0 0;
+    color: #444;
+  }
+
+  footer {
+    margin-top: 56px;
+    color: #888;
+    font-size: 0.9rem;
+  }
+</style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <div class="nav-logo">JG<span>.</span></div>
-    <ul class="nav-links">
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<header>
+  <h1>Johnny Graham</h1>
+  <p class="tagline">Statistics student in Dunedin, New Zealand, working on data analysis side projects alongside a bit of freelance web development.</p>
+  <p class="links-row">
+    <a href="mailto:johnny.graham00@gmail.com">Email</a> ·
+    <a href="https://github.com/johnnyrgraham" target="_blank">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/johnny-graham-64345b334/" target="_blank">LinkedIn</a>
+  </p>
+  <p class="links-row"><a href="#projects">Projects</a> · <a href="#about">About</a></p>
+</header>
 
-  <!-- HERO -->
-  <section class="hero" style="border-bottom:1px solid var(--rule)">
-    <div class="hero-text">
-      <span class="eyebrow">Data Science &amp; AI-Assisted Development</span>
-      <h1 class="hero-title">
-        Johnny<br>
-        <span class="accent">Graham.</span>
-      </h1>
-      <p class="hero-desc">
-        I turn data into decisions and ideas into working products —
-        using AI as a force multiplier. Based in Dunedin, NZ.
-      </p>
-      <div class="hero-ctas">
-        <a class="btn-primary" href="#projects">See my work ↓</a>
-        <a class="btn-secondary" href="https://www.linkedin.com/in/johnny-graham-64345b334/" target="_blank">LinkedIn ↗</a>
-      </div>
-    </div>
+<hr>
 
-    <div class="hero-visual">
-      <!-- floating phone mockup representing the cherry picker app -->
-      <div class="phone-frame">
-        <div class="phone-screen">
-          <div class="phone-stat-row">
-            <div class="phone-stat"><div class="label">Last Hour</div><div class="value">6</div></div>
-            <div class="phone-stat"><div class="label">Buckets</div><div class="value">62</div></div>
-            <div class="phone-stat"><div class="label">Earnings</div><div class="value">$310</div></div>
-          </div>
-          <div class="phone-circle">
-            <div class="time">03:18</div>
-            <div class="tap">Tap to complete</div>
-          </div>
-          <div class="phone-label">Cherry Picker Tracker</div>
-          <div class="phone-btn">Complete Day</div>
-        </div>
-      </div>
-      <div class="badge badge-1">
-        <span class="badge-dot badge-dot-o"></span>
-        AI-assisted, human-verified
-      </div>
-      <div class="badge badge-2">
-        <span class="badge-dot"></span>
-        Built in a weekend
-      </div>
-    </div>
-  </section>
+<section id="projects">
+  <h2>Projects</h2>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="section-header">
-      <h2 class="section-title">Skills</h2>
-      <div class="section-rule"></div>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <span class="skill-tag tag-data">Data</span>
-        <div class="skill-name">R & Statistics</div>
-        <div class="skill-desc">Applied statistics, ISL methods, regression, data wrangling and visualisation in R.</div>
-      </div>
-      <div class="skill-card">
-        <span class="skill-tag tag-data">Data</span>
-        <div class="skill-name">Excel & VBA</div>
-        <div class="skill-desc">Spreadsheet modelling, automation macros, and data pipelines using the VBA editor.</div>
-      </div>
-      <div class="skill-card">
-        <span class="skill-tag tag-data">Data</span>
-        <div class="skill-name">Python</div>
-        <div class="skill-desc">Data processing and scripting from IT & data science coursework. Expanding actively.</div>
-      </div>
-      <div class="skill-card">
-        <span class="skill-tag tag-code">Code</span>
-        <div class="skill-name">HTML / CSS / JS</div>
-        <div class="skill-desc">Frontend web development — built sites before vibe-coding was even a word.</div>
-      </div>
-      <div class="skill-card">
-        <span class="skill-tag tag-code">Code</span>
-        <div class="skill-name">Java</div>
-        <div class="skill-desc">Object-oriented programming through university coursework at Otago.</div>
-      </div>
-      <div class="skill-card">
-        <span class="skill-tag tag-ai">AI-Assisted Dev</span>
-        <div class="skill-name">Cursor & LLMs</div>
-        <div class="skill-desc">Using AI as a force multiplier — shipped a full mobile app and automation scripts with Cursor.</div>
-      </div>
-    </div>
-  </section>
+  <div class="project">
+    <h3>Dunedin Weather Analysis</h3>
+    <p class="meta">R, tidyverse, ggplot2, openair</p>
+    <p>A self-directed look at ten years of local weather data — temperature, wind, rainfall and solar radiation. Still a work in progress.</p>
+    <p class="links"><a href="dunedin-weather-project.html">Read the write-up</a> · <a href="https://github.com/johnnyrgraham/dunedin-weather-analysis" target="_blank">Code</a></p>
+  </div>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-header">
-      <h2 class="section-title">Projects</h2>
-      <div class="section-rule"></div>
-    </div>
-    <div class="projects-grid">
+  <div class="project">
+    <h3>Cherry Picker Tracker</h3>
+    <p class="meta">React Native, Expo</p>
+    <p>A mobile app for tracking bucket counts, timing and earnings during cherry-picking work — a live stopwatch, a weekly earnings view, and configurable pay rates.</p>
+    <p class="links"><a href="https://github.com/johnnyrgraham/cherry-picker-tracker" target="_blank">GitHub</a></p>
+  </div>
 
-      <!-- PRFM Client Landing Page -->
-      <div class="project-card">
-        <div class="project-thumb" style="background:#111111; position:relative; overflow:hidden;">
-          <div class="thumb-overlay" style="flex-direction:column; align-items:flex-start; padding:1.5rem; justify-content:center; gap:0.35rem;">
-            <div style="font-family:'Courier New',monospace; font-size:0.55rem; letter-spacing:0.08em; color:#FF8210;">// CLIENT WORK — SHIPPED</div>
-            <div style="font-family:'Syne',sans-serif; font-weight:800; font-size:1.25rem; color:#fff; line-height:1.15;">
-              <span style="text-decoration:line-through; text-decoration-color:#FF8210; text-decoration-thickness:3px;">STOP EXERCISING.</span><br>
-              START <span style="color:#FF8210;">TRAINING.</span>
-            </div>
-            <div style="display:flex; gap:0.4rem; margin-top:0.5rem; font-family:'Courier New',monospace; font-size:0.55rem;">
-              <div style="background:#FF8210; color:#111; padding:0.25rem 0.5rem; font-weight:700;">[ ORANGE ]</div>
-              <div style="border:1px solid rgba(255,255,255,0.3); color:rgba(255,255,255,0.6); padding:0.25rem 0.5rem;">[ BLUE ]</div>
-              <div style="border:1px solid rgba(255,255,255,0.3); color:rgba(255,255,255,0.6); padding:0.25rem 0.5rem;">[ CAROUSEL? ]</div>
-            </div>
-          </div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="pill">Client Work</span>
-            <span class="pill">UX Testing</span>
-            <span class="pill">HTML/CSS/JS</span>
-          </div>
-          <div class="project-title">PRFM — Coaching Landing Page</div>
-          <p class="project-desc">
-            A pre-launch landing page for a strength &amp; conditioning coach. When the client asked for a carousel, I built a test harness comparing four layouts side by side instead of guessing — the evidence picked the winner. Three full design directions, Loom review loops, and code structured so the client can maintain it with an LLM.
-          </p>
-          <div class="project-links">
-            <a class="project-link" href="./prfm/">Case Study ↗</a>
-          </div>
-        </div>
-      </div>
+  <div class="project">
+    <h3>PRFM — Coaching Landing Page</h3>
+    <p class="meta">HTML, CSS, JavaScript · client work</p>
+    <p>A pre-launch landing page for a strength and conditioning coach. Built a small test harness to compare a few layout options side by side rather than guessing which one would land better.</p>
+    <p class="links"><a href="./prfm/">Case study</a></p>
+  </div>
 
-      <!-- Cherry Picker App -->
-      <div class="project-card">
-        <div class="project-thumb">
-          <div class="thumb-overlay">
-            <div class="mini-phone"><div class="mini-screen"></div></div>
-            <div style="color:#fff; text-align:left;">
-              <div style="font-size:1.8rem; font-weight:800; font-family:'Syne',sans-serif;">$1,700</div>
-              <div style="font-size:0.7rem; opacity:0.8;">weekly gross</div>
-            </div>
-          </div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="pill">Cursor</span>
-            <span class="pill">React Native</span>
-            <span class="pill">AI-Assisted</span>
-          </div>
-          <div class="project-title">Cherry Picker Tracker</div>
-          <p class="project-desc">
-            A mobile app I built with AI assistance to track bucket counts, timing, and earnings during cherry-picking work. Features a live stopwatch, weekly earnings dashboard, and configurable pay rates.
-          </p>
-          <div class="project-links">
-            <a class="project-link" href="https://github.com/johnnyrgraham/cherry-picker-tracker" target="_blank">GitHub ↗</a>
-            <!-- <a class="project-link" href="#">Live Demo ↗</a> -->
-          </div>
-        </div>
-      </div>
+  <div class="project">
+    <h3>Student Job Search Scraper</h3>
+    <p class="meta">Python, Playwright</p>
+    <p>A script that scrapes job listings from Student Job Search and scores them against a set of criteria, so I'm only spending time reading the ones actually worth applying to.</p>
+    <p class="links"><a href="https://github.com/johnnyrgraham/sjs-job-scraper" target="_blank">GitHub</a></p>
+  </div>
 
-      <!-- Openclaw AI Assistant -->
-      <div class="project-card">
-        <div class="project-thumb" style="background: linear-gradient(135deg, #0d0d1a 0%, #1a1040 60%, #2d1b69 100%); position:relative; overflow:hidden;">
-          <div class="thumb-overlay" style="flex-direction:column; align-items:flex-start; padding:1.5rem; gap:0.6rem;">
-            <div style="font-size:0.6rem; color:rgba(255,255,255,0.5); font-weight:600; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.25rem;">Architecture</div>
-            <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.65rem; color:#fff; flex-wrap:wrap;">
-              <div style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.3rem 0.5rem;">Telegram</div>
-              <div style="color:rgba(255,255,255,0.4);">→</div>
-              <div style="background:rgba(124,58,237,0.4); border:1px solid rgba(124,58,237,0.6); border-radius:6px; padding:0.3rem 0.5rem;">Tailscale VPN</div>
-              <div style="color:rgba(255,255,255,0.4);">→</div>
-              <div style="background:rgba(232,93,4,0.4); border:1px solid rgba(232,93,4,0.6); border-radius:6px; padding:0.3rem 0.5rem;">Hetzner VPS</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.65rem; color:#fff; flex-wrap:wrap;">
-              <div style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.3rem 0.5rem;">Web UI</div>
-              <div style="color:rgba(255,255,255,0.4);">→</div>
-              <div style="background:rgba(0,180,160,0.4); border:1px solid rgba(0,180,160,0.6); border-radius:6px; padding:0.3rem 0.5rem;">OpenRouter</div>
-              <div style="color:rgba(255,255,255,0.4);">→</div>
-              <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:6px; padding:0.3rem 0.5rem;">MiniMax</div>
-            </div>
-            <div style="margin-top:0.25rem; display:flex; align-items:center; gap:0.4rem;">
-              <div style="width:6px; height:6px; border-radius:50%; background:#00b4a0;"></div>
-              <span style="font-size:0.6rem; color:rgba(255,255,255,0.6);">Fail2ban hardened · self-hosted</span>
-            </div>
-          </div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="pill">OpenRouter</span>
-            <span class="pill">VPS</span>
-            <span class="pill">Tailscale</span>
-            <span class="pill">Telegram API</span>
-          </div>
-          <div class="project-title">Openclaw — Self-Hosted AI Assistant</div>
-          <p class="project-desc">
-            Built and ran a personal AI assistant on a Hetzner VPS for two months in 2026. Accessible via Telegram and a web UI over a Tailscale private network, hardened with Fail2ban. Used OpenRouter with MiniMax for token efficiency. Planned my days using a custom spreadsheet tracking real task durations — a genuine data feedback loop.
-          </p>
-          <div class="project-links">
-            <span style="font-size:0.8rem; color:var(--mid);">Decommissioned — source unavailable</span>
-          </div>
-        </div>
-      </div>
+  <div class="project">
+    <h3>Openclaw — Self-Hosted Assistant</h3>
+    <p class="meta">Hetzner VPS, Tailscale, Telegram API</p>
+    <p>A personal assistant I ran on a small VPS for a couple of months, reachable over Telegram and a browser through a private Tailscale network. Mostly a chance to get properly comfortable with self-hosting, networking and basic server hardening.</p>
+    <p class="status">Decommissioned — source unavailable</p>
+  </div>
+</section>
 
-      <!-- Job Finder Script -->
-      <div class="project-card">
-        <div class="project-thumb project-thumb-teal">
-          <div class="thumb-overlay" style="flex-direction:column; align-items:flex-start; padding: 1.5rem; font-family:'Syne',sans-serif; color:#fff;">
-            <div style="font-size:0.65rem; opacity:0.7; margin-bottom:0.5rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Script output</div>
-            <div style="font-size:0.8rem; opacity:0.9; line-height:1.8;">
-              ✓ Found: Landing Page Creator<br>
-              ✓ Match score: 94%<br>
-              ✓ Sending application...
-            </div>
-          </div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="pill">Python</span>
-            <span class="pill">Automation</span>
-            <span class="pill">AI-Assisted</span>
-          </div>
-          <div class="project-title">AI Job Finder Script</div>
-          <p class="project-desc">
-            Built a script that scrapes job listings and scores them against my criteria — the same script that surfaced the freelance role I just shipped. Scrape, filter, score, act: a small data pipeline solving a real problem.
-          </p>
-          <div class="project-links">
-            <a class="project-link" href="https://github.com/johnnyrgraham/sjs-job-scraper" target="_blank">GitHub ↗</a>
-          </div>
-        </div>
-      </div>
+<hr>
 
-      <!-- Data Science placeholder -->
-      <div class="project-card">
-        <div class="project-thumb" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
-          <div class="thumb-overlay" style="flex-direction:column; align-items:flex-start; padding:1.5rem; color:#fff; font-family:'Syne',sans-serif;">
-            <div style="font-size:0.65rem; opacity:0.6; margin-bottom:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">R Studio</div>
-            <div style="display:flex; gap:0.5rem; align-items:flex-end;">
-              <div style="width:8px; height:40px; background:#e85d04; border-radius:2px;"></div>
-              <div style="width:8px; height:65px; background:#e85d04; border-radius:2px;"></div>
-              <div style="width:8px; height:30px; background:#e85d04; border-radius:2px;"></div>
-              <div style="width:8px; height:80px; background:#00b4a0; border-radius:2px;"></div>
-              <div style="width:8px; height:55px; background:#00b4a0; border-radius:2px;"></div>
-              <div style="width:8px; height:90px; background:#00b4a0; border-radius:2px;"></div>
-              <div style="width:8px; height:45px; background:#7c3aed; border-radius:2px;"></div>
-            </div>
-          </div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="pill">R</span>
-            <span class="pill">Statistics</span>
-            <span class="pill">Data Viz</span>
-          </div>
-          <div class="project-title">Data Science Work</div>
-          <p class="project-desc">
-            Analysis and visualisation projects from applied statistics and data science coursework at Otago — regression, model selection, and telling clear stories with data.
-          </p>
-          <div class="project-links">
-            <span style="font-size:0.8rem; color:var(--mid);">Uploading soon</span>
-          </div>
-        </div>
-      </div>
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>R &amp; statistics</dt>
+    <dd>tidyverse, ggplot2, regression and model selection, from coursework and self-directed projects.</dd>
 
-    </div>
-  </section>
+    <dt>Python</dt>
+    <dd>Data processing and scripting — still actively building this one up.</dd>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-header">
-      <h2 class="section-title">About</h2>
-      <div class="section-rule"></div>
-    </div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>
-          I'm <strong>Johnny Graham</strong>, based in Dunedin, New Zealand. Currently finishing a degree at <strong>Otago University</strong>, majoring in Philosophy and minoring in Mathematics — with a deliberate focus on statistics and data science papers to build toward a career in analysis.
-        </p>
-        <p>
-          Philosophy taught me to think precisely and argue from evidence. Mathematics gave me the formal foundations. Statistics and data science papers at Otago are where I'm applying both — regression, model selection, and making sense of messy real-world data in R.
-        </p>
-        <p>
-          I've been building websites since before AI tools existed, which means I know what's happening under the hood. Now I use <strong>AI as a genuine force multiplier</strong> — the cherry picker app, the job-finding script — these are real tools I built for real problems, not portfolio demos.
-        </p>
-      </div>
-      <div class="about-stats">
-        <div class="stat-box">
-          <div class="big">Otago</div>
-          <div class="caption">Philosophy & Mathematics</div>
-        </div>
-        <div class="stat-box">
-          <div class="big">AI</div>
-          <div class="caption">First adopter, Cursor power user</div>
-        </div>
-        <div class="stat-box">
-          <div class="big">R</div>
-          <div class="caption">Stats, data viz & analysis</div>
-        </div>
-        <div class="stat-box">
-          <div class="big">↑</div>
-          <div class="caption">Always learning, always shipping</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <dt>Excel &amp; VBA</dt>
+    <dd>Spreadsheet modelling and small automation macros.</dd>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-inner">
-      <h2 class="section-title">Let's talk.</h2>
-      <p class="contact-desc">
-        Open to roles in data, web development, or anywhere someone needs
-        a fast learner who ships things.
-      </p>
-      <div class="contact-links">
-        <a class="btn-primary" href="mailto:johnny.graham00@gmail.com">Email me ↗</a>
-        <a class="btn-secondary" href="https://www.linkedin.com/in/johnny-graham-64345b334/" target="_blank">LinkedIn ↗</a>
-        <a class="btn-secondary" href="https://github.com/johnnyrgraham" target="_blank">GitHub ↗</a>
-      </div>
-    </div>
-  </section>
+    <dt>Web development</dt>
+    <dd>HTML, CSS and JavaScript, mostly for freelance client sites.</dd>
+  </dl>
+</section>
 
-  <!-- FOOTER -->
-  <footer>
-    <span>© 2026 Johnny Graham</span>
-    <span>Built in Dunedin, NZ 🇳🇿</span>
-  </footer>
+<hr>
+
+<section id="about">
+  <h2>About</h2>
+  <p>I'm finishing a Philosophy degree at Otago, and picking up statistics and maths papers along the way — the combination that's pulling me toward data analysis work. Philosophy is mostly where the habit of arguing carefully from evidence came from; the stats papers are where I've been applying it to actual numbers.</p>
+  <p>Outside of coursework I do a bit of freelance web development for local Dunedin clients, and spend a fair amount of time on self-directed data projects — the weather analysis above is the current one.</p>
+</section>
+
+<footer>
+  © 2026 Johnny Graham
+</footer>
 
 </body>
 </html>
