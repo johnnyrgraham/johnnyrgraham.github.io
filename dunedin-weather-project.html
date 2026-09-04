@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dunedin Weather — work in progress</title>
+<style>
+  body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: #ffffff;
+  }
+
+  a { color: #1a4fba; }
+
+  h1 {
+    font-size: 1.7rem;
+    margin: 0 0 6px;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin: 40px 0 12px;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 28px 0 8px;
+  }
+
+  p { margin: 0 0 16px; }
+
+  ul { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+
+  .status {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px 0 6px;
+    border: 1px solid #ddd;
+  }
+
+  figure { margin: 32px 0; }
+
+  figcaption {
+    color: #666;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 40px 0;
+  }
+
+  .note {
+    color: #666;
+  }
+
+  footer {
+    margin-top: 48px;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<a href="index.html">← Portfolio</a>
+
+<h1>Dunedin Weather</h1>
+<p class="status">Work in progress. Built in R with tidyverse, ggplot2 and openair.</p>
+
+<p>This is a small side project looking at ten years of weather data for Dunedin, from a local weather station. The starting point was a fairly practical question: what should you actually expect if you walk out the door at a given time of day, in a given season — windy, cold, wet, sunburnt?</p>
+
+<p>Before opening the data I wrote down what I expected to find, mostly based on general assumptions about New Zealand weather:</p>
+
+<ul>
+  <li>wind shifting from northerly in warmer months to southerly in colder ones</li>
+  <li>southerly winds picking up later in the day, especially in winter</li>
+  <li>winter as the coldest and wettest season</li>
+  <li>autumn drier, with lower wind and cloud</li>
+  <li>summer with decent rainfall but low wind and higher temperatures</li>
+  <li>spring the most unpredictable, with bursts of wind and rain</li>
+</ul>
+
+<p>Some of this held up. A lot of it didn't.</p>
+
+<hr>
+
+<h2>Picking a period</h2>
+<p>The station's record goes back to 2002, so the first decision was how much of it to use. Comparing 2002–2012 against 2016–2026 showed a real difference: about a 1°C rise in mean temperature, wind speed down slightly (~0.76 m/s), rainfall almost unchanged, and some sign that wind direction has shifted more westerly.</p>
+<p class="note">Wind direction is a circular measurement — 0° and 360° are the same direction — so a plain mean or median can be misleading here, and I'm not fully confident in that last point yet. The temperature and wind speed differences were clear enough on their own, so the rest of this uses the more recent 2016–2026 window.</p>
+
+<h2>Getting the scale right</h2>
+<p>Wind direction looked different enough from month to month that collapsing it straight into four seasons would have hidden real variation — May and July aren't really the same, even though both are "winter." So the underlying analysis works at a monthly level, though a couple of the charts below group it back into seasons where that's easier to read.</p>
+
+<h2>A wrong turn early on</h2>
+<p>A very first, very naive look at the wind data — just taking the plain mean of every recorded direction — pointed toward southerly and south-westerly winds being dominant. Once actually plotted by direction and frequency, that turned out to be backwards: northerly wind dominates in every season. Averaging compass bearings with an ordinary mean doesn't really work — 350° and 10° average out to 180° (due south), which is roughly the opposite of what's happening. A frequency-based view like a wind rose is really the only sensible way to look at this.</p>
+
+<hr>
+
+<figure>
+  <img src="images/wind-rose.png" alt="Seasonal wind rose for Dunedin, four panels by season">
+  <figcaption>Wind direction and speed by season, 2016–2026.</figcaption>
+</figure>
+
+<p>Northerly wind dominates every season, but the mix changes underneath that: westerlies show up much more strongly in winter, then shift toward the south-west as the year warms. That cuts against the original assumption that southerlies would be the dominant, coldest winter wind.</p>
+<p class="note">Two things I can't rule out yet: the station sits close to the harbour, so local topography might be redirecting what actually gets recorded as "westerly." And any direction that happens to be more common in winter will look colder just because it's winter — I haven't yet separated the effect of the direction itself from the effect of the season it mostly occurs in.</p>
+
+<figure>
+  <img src="images/temperature-heatmap.png" alt="Heatmap of Dunedin temperature by month and time of day, 2016–2026">
+  <figcaption>Mean temperature by month and time of day, 2016–2026.</figcaption>
+</figure>
+
+<p>Afternoon heat carries into the evening through summer, but from about May onward evenings cool back down close to morning temperatures. Mornings are consistently the coldest part of the day, dropping toward 7.5°C by July.</p>
+
+<figure>
+  <img src="images/rainfall-lollipop.png" alt="Lollipop chart of median rainfall on wet days by month">
+  <figcaption>Median daily rainfall on days exceeding 10mm, by month.</figcaption>
+</figure>
+
+<p>On days that get meaningfully wet (more than 10mm), the typical amount doesn't vary hugely by month — it sits mostly in the 12–18mm range year-round, rather than concentrating into a clear wet season. Most rainy days are much lighter than this, averaging closer to 2mm.</p>
+
+<figure>
+  <img src="images/solar-heatmap.png" alt="Heatmap of solar radiation by month and time of day">
+  <figcaption>Mean solar radiation by month and time of day.</figcaption>
+</figure>
+
+<p class="note">This one's the least developed of the four. Afternoon UV clearly reads highest and most variable across the year, but I haven't dug into why some months spike more than their neighbours (September and February stand out), or checked it against anything external yet. Treat it as exploratory rather than a finding.</p>
+
+<hr>
+
+<h2>What's next</h2>
+<ul>
+  <li>Check whether westerly wind is actually associated with colder temperatures once season is properly controlled for, rather than the two being confounded.</li>
+  <li>Settle the comparison-period question properly — right now the 2002–2012 vs. 2016–2026 split is a working assumption, not a tested choice.</li>
+  <li>Look more closely at what's driving the month-to-month spikes in the solar radiation data.</li>
+  <li>Handle the sentinel values in wind direction (0 = calm, 990 = variable) more carefully — they're currently just filtered out rather than looked at on their own.</li>
+</ul>
+
+<footer>
+  <a href="https://github.com/johnnyrgraham/dunedin-weather-analysis">Full code on GitHub</a>
+</footer>
+
+</body>
+</html>
